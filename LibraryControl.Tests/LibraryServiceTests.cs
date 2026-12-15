@@ -19,13 +19,6 @@ public class LibraryServiceTests
         Assert.That(result, Is.True);
     }
 
-    // Добавете тестовете от заданията:
-    // 1. [TestCase] при 4, 5 и 6 заети книги.
-    // 2. Assert.Throws при -1 заети книги.
-    // 3. Setup / Returns: дневна ставка 0.50m за "STUDENT".
-    // 4. Verify / Times.Once за валидно закъснение.
-    // 5. Verify / Times.Never и It.IsAny<string>() при 0 дни.
-
     [TestCase(4, true)]
     [TestCase(5, false)]
     [TestCase(6, false)]
