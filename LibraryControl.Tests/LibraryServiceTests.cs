@@ -61,4 +61,18 @@ public class LibraryServiceTests
 
         rateMock.Verify(m => m.GetDailyRate("STUDENT"), Times.Once());
     }
+
+    [Test]
+    public void CalculateFine_IsZero_ReturnsAnswer()
+    {
+        var rateMock = new Mock<IDailyRateService>();
+        rateMock.Setup(m => m.GetDailyRate("STUDENT")).Returns(0.50m);
+        var library = new LibraryService(rateMock.Object);
+
+        decimal result = library.CalculateFine(0, "STUDENT");
+
+        Assert.That(result, Is.EqualTo(0m));
+
+        rateMock.Verify(m => m.GetDailyRate(It.IsAny<string>()), Times.Never());
+    }
 }
