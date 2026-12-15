@@ -1,7 +1,7 @@
-Име и клас:
-GitHub хранилище (URL):
-Pull Request (URL):
-Име на branch:
-Брой успешни тестови случая:
-Брой неуспешни тестови случая:
-Кратко описание на поправената грешка:
+Име и клас: Рафаел Релла 12г
+GitHub хранилище (URL): https://github.com/Matrixion/LibraryControl
+Pull Request (URL): https://github.com/Matrixion/LibraryControl/pull/1
+Име на branch: feature/library-tests
+Брой успешни тестови случая: 7
+Брой неуспешни тестови случая: 7
+Кратко описание на поправената грешка: не връща по-малко или равно на 5 а сега само по-малко от 5
