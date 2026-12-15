@@ -38,4 +38,13 @@ public class LibraryServiceTests
 
         Assert.That(result, Is.EqualTo(expected));
     }
+
+    [Test]
+    public void CanBorrow_IfNegative_ThrowsArgumentOutOfRangeException()
+    {
+        var rateMock = new Mock<IDailyRateService>();
+        var library = new LibraryService(rateMock.Object);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => library.CanBorrow(-1));
+    }
 }
