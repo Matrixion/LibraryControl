@@ -58,5 +58,7 @@ public class LibraryServiceTests
         decimal result = library.CalculateFine(4, "STUDENT");
 
         Assert.That(result, Is.EqualTo(2m));
+
+        rateMock.Verify(m => m.GetDailyRate("STUDENT"), Times.Once());
     }
 }
