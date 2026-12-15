@@ -47,4 +47,16 @@ public class LibraryServiceTests
 
         Assert.Throws<ArgumentOutOfRangeException>(() => library.CanBorrow(-1));
     }
+
+    [Test]
+    public void CalculateFine_ReturnsAnswer()
+    {
+        var rateMock = new Mock<IDailyRateService>();
+        rateMock.Setup(m => m.GetDailyRate("STUDENT")).Returns(0.50m);
+        var library = new LibraryService(rateMock.Object);
+
+        decimal result = library.CalculateFine(4, "STUDENT");
+
+        Assert.That(result, Is.EqualTo(2m));
+    }
 }
